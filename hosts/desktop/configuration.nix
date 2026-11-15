@@ -228,9 +228,12 @@
   services.openssh.enable = true;
 
   networking = {
+    wireless.enable = true;
+
     # Open ports in the firewall.
     firewall.enable = true;
-    firewall.allowedTCPPorts = [ 5201 ];
+    firewall.allowedTCPPorts = [ 5201 ]; # iperf3
+    firewall.allowedUDPPorts = [ 5201 ]; # iperf3
 
     networkmanager = {
       # Enable networking
