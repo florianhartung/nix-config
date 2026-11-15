@@ -96,6 +96,15 @@
 
   # boot.initrd.kernelModules = ["i915"];
 
+  services.token2-fido-bridge = {
+    enable = true;
+    settings = {
+      vendorId = "072f";
+      productId = "2303";
+      deviceName = "Advanced Card Systems, Ltd ACR1552";
+    };
+
+  };
   services.pcscd.enable = true;
   services.gvfs.enable = true;
 
