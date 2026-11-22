@@ -7,4 +7,5 @@ with firefox-addons.packages.${pkgs.stdenv.hostPlatform.system};
   stylus
   youtube-shorts-block
   leechblock-ng
+  jabref
 ]

@@ -6,9 +6,13 @@
   project-lib,
   ...
 }:
+let
+  configPath = "${config.xdg.configHome}/mozilla/firefox";
+in
 import ../mkEnableWithOpinionatedConfigModule.nix { inherit config lib; } [ "programs" "firefox" ] {
   programs.firefox = {
-    configPath = "${config.xdg.configHome}/mozilla/firefox";
+    inherit configPath;
+
     profiles.default = {
       # Only load bookmarks on initial setup
       # bookmarks = import ./bookmarks.nix;
@@ -42,4 +46,17 @@ import ../mkEnableWithOpinionatedConfigModule.nix { inherit config lib; } [ "pro
       '';
     };
   };
+
+  home.file.".mozilla/native-messaging-hosts/org.jabref.jabref.json".text = ''
+  {
+    "name": "org.jabref.jabref",
+    "description": "JabRef",
+    "path": "${pkgs.jabref}/lib/jabrefHost.py",
+    "type": "stdio",
+    "allowed_extensions": [
+      "browserextension@jabref.org",
+      "@jabfox"
+    ]
+  }
+  '';
 }

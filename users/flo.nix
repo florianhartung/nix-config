@@ -74,6 +74,7 @@
     # keep-sorted start by_regex=(?-s)(?:pkgs.*?\.)?(.*)
     # pkgs-2505.citrix_workspace
     element-desktop
+    jabref
     kdePackages.okular
     keepassxc
     nix-search
