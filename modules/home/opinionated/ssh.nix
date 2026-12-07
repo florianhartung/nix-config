@@ -6,6 +6,9 @@
 import ./mkEnableWithOpinionatedConfigModule.nix { inherit config lib; } [ "programs" "ssh" ] {
   programs.ssh = {
     enableDefaultConfig = false;
+    includes = [
+      "~/.ssh/config-mutable"
+    ];
     settings = {
       "gh" = {
         HostName = "github.com";
