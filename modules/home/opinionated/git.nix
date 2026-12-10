@@ -21,6 +21,10 @@ import ./mkEnableWithOpinionatedConfigModule.nix { inherit config lib; } [ "prog
         log = "ov --quit-if-one-screen --section-delimiter '^commit' --section-header-num 3";
         show = "ov --quit-if-one-screen --header 3";
       };
+      pull = {
+        # `--ff-only` as default for `git pull`. use `--no-ff to overwrite`.
+        ff = "only";
+      };
     };
     ov.enable = true;
   };
