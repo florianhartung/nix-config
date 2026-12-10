@@ -66,7 +66,7 @@
     yubioath-flutter
 
     # language servers
-    ltex-ls
+    # ltex-ls # ARCHIVED starting from 26.11
     nixd
   ];
 

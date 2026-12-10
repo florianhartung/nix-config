@@ -54,7 +54,6 @@ in
       supportedFilesystems = [ "btrfs" ];
 
       systemd = {
-        enable = true;
         # service options taken from https://github.com/ElvishJerricco/impermanence
         services.wipe-root = {
           # Specify dependencies explicitly
