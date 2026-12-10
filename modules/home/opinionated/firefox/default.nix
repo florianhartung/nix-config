@@ -48,15 +48,15 @@ import ../mkEnableWithOpinionatedConfigModule.nix { inherit config lib; } [ "pro
   };
 
   home.file.".mozilla/native-messaging-hosts/org.jabref.jabref.json".text = ''
-  {
-    "name": "org.jabref.jabref",
-    "description": "JabRef",
-    "path": "${pkgs.jabref}/lib/jabrefHost.py",
-    "type": "stdio",
-    "allowed_extensions": [
-      "browserextension@jabref.org",
-      "@jabfox"
-    ]
-  }
+    {
+      "name": "org.jabref.jabref",
+      "description": "JabRef",
+      "path": "${pkgs.jabref}/lib/jabrefHost.py",
+      "type": "stdio",
+      "allowed_extensions": [
+        "browserextension@jabref.org",
+        "@jabfox"
+      ]
+    }
   '';
 }
