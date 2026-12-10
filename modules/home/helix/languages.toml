@@ -12,7 +12,7 @@ procMacro = { enable = true }
 
 [[language]]
 name = "markdown"
-formatter = { command = "mdformat", args = ["--wrap=80", "--number", "-"] }
+formatter = { command = "mdformat", args = ["--wrap=100", "--number", "-"] }
 
 [[language]]
 name = "nix"
