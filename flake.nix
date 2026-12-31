@@ -87,8 +87,7 @@
       system = "x86_64-linux";
       pkgs = import nixpkgs {
         inherit system;
-        overlays = [ devshell.overlays.default
-        nix-minecraft.overlay ];
+        overlays = [ devshell.overlays.default ];
         config.allowUnfree = true;
       };
       pkgs-2505 = import nixpkgs-2505 {
@@ -134,9 +133,9 @@
           modules = [
             disko.nixosModules.disko
             impermanence.nixosModules.default
-            nix-minecraft.nixosModules.minecraft-servers
             ./hosts/bilgewater/configuration.nix
           ];
+          specialArgs = { inherit inputs; };
         };
       };
       homeConfigurations = {

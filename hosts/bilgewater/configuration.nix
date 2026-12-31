@@ -1,7 +1,6 @@
 {
-  config,
   pkgs,
-  lib,
+  inputs,
   ...
 }:
 {
@@ -27,7 +26,7 @@
           systemd-socket.enable = true;
         };
         jvmOpts = "-Xms1G -Xmx16G";
-        package = pkgs.neoforgeServers.neoforge-1_21_1-21-1-267;
+        package = pkgs.neoforgeServers.neoforge-1_21_1;
         serverProperties.server-port = 25565;
       };
     };
@@ -61,8 +60,14 @@
     ];
   };
 
+  nixpkgs = {
+    overlays = [ inputs.nix-minecraft.overlay ];
+    config.allowUnfree = true;
+  };
+
   # Welcome to the corner of stuff that is never really touched :D
   imports = [
+    inputs.nix-minecraft.nixosModules.minecraft-servers
     ./disko.nix
     ../../modules/nixos/proxmox-guest.nix
     ../../modules/nixos
