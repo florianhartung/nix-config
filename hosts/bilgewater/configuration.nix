@@ -19,6 +19,7 @@
       enable = true;
       eula = true;
       openFirewall = true;
+      dataDir = "/var/lib/minecraft";
       servers.main = {
         enable = true;
         managementSystem = {

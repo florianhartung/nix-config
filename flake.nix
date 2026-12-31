@@ -88,7 +88,7 @@
       pkgs = import nixpkgs {
         inherit system;
         overlays = [ devshell.overlays.default
-        nix-minecraft.overlays.default ];
+        nix-minecraft.overlay ];
         config.allowUnfree = true;
       };
       pkgs-2505 = import nixpkgs-2505 {
