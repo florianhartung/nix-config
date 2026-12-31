@@ -40,6 +40,10 @@
       url = "github:kaolin/hytale-server-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    nix-minecraft = {
+      url = "github:Infinidoge/nix-minecraft";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
 
     # for home manager
     home-manager = {
@@ -73,6 +77,7 @@
       mutable-reproducible-config,
       disko,
       impermanence,
+      nix-minecraft,
       ...
     }@inputs:
     let
@@ -82,7 +87,8 @@
       system = "x86_64-linux";
       pkgs = import nixpkgs {
         inherit system;
-        overlays = [ devshell.overlays.default ];
+        overlays = [ devshell.overlays.default
+        nix-minecraft.overlays.default ];
         config.allowUnfree = true;
       };
       pkgs-2505 = import nixpkgs-2505 {
@@ -128,6 +134,7 @@
           modules = [
             disko.nixosModules.disko
             impermanence.nixosModules.default
+            nix-minecraft.nixosModules.minecraft-servers
             ./hosts/bilgewater/configuration.nix
           ];
         };

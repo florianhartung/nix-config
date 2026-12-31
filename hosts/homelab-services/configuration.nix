@@ -40,10 +40,10 @@
   systemd.services.hytale-server = {
     preStart = lib.mkForce ""; # I moved the Assets.zip/HytaleServer.jar files into the correct places already.
     serviceConfig = {
-        Sockets = "foo.socket";
-        StandardInput = "socket";
-        StandardOutput = "journal";
-        StandardError = "journal";
+      Sockets = "foo.socket";
+      StandardInput = "socket";
+      StandardOutput = "journal";
+      StandardError = "journal";
     };
   };
   systemd.sockets.foo = {

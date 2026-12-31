@@ -12,6 +12,21 @@
       enable = true;
       settings.PermitRootLogin = "yes";
     };
+    minecraft-servers = {
+      enable = true;
+      eula = true;
+      openFirewall = true;
+      servers.main = {
+        enable = true;
+        managementSystem = {
+          tmux.enable = false;
+          systemd-socket.enable = true;
+        };
+        jvmOpts = "-Xms1G -Xmx16G";
+        package = pkgs.neoforgeServers.neoforge-1_21_1;
+        serverProperties.server-port = 25565;
+      };
+    };
   };
 
   impermanence = {
@@ -23,6 +38,7 @@
     directories = [
       "/etc/nixos"
       "/var/lib/nixos"
+      "/var/lib/minecraft"
       "/var/log"
     ];
   };
