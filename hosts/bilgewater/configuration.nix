@@ -27,7 +27,7 @@
           systemd-socket.enable = true;
         };
         jvmOpts = "-Xms1G -Xmx16G";
-        package = pkgs.neoforgeServers.neoforge-1_21_1;
+        package = pkgs.neoforgeServers.neoforge-1_21_1-21-1-267;
         serverProperties.server-port = 25565;
       };
     };
