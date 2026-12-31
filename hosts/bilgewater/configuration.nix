@@ -10,7 +10,10 @@
   services = {
     openssh = {
       enable = true;
-      settings.PermitRootLogin = "yes";
+      settings = {
+        PermitRootLogin = "yes";
+        PasswordAuthentication = true;
+      };
     };
     minecraft-servers = {
       enable = true;
@@ -37,8 +40,9 @@
     ];
     directories = [
       "/etc/nixos"
-      "/var/lib/nixos"
+      "/etc/ssh"
       "/var/lib/minecraft"
+      "/var/lib/nixos"
       "/var/log"
     ];
   };
@@ -47,6 +51,7 @@
     openssh.authorizedKeys.keyFiles = [
       ./root.pub
     ];
+    password = "root";
     packages = with pkgs; [
       helix
       zellij
