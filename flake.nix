@@ -123,6 +123,14 @@
             ./hosts/homelab-services/configuration.nix
           ];
         };
+        bilgewater = lib.nixosSystem {
+          inherit system;
+          modules = [
+            disko.nixosModules.disko
+            impermanence.nixosModules.default
+            ./hosts/bilgewater/configuration.nix
+          ];
+        };
       };
       homeConfigurations = {
         "flo" = home-manager.lib.homeManagerConfiguration {
