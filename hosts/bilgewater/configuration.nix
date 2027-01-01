@@ -33,8 +33,6 @@
       allowSFTP = true;
       sftpFlags = [ ]; # TODO
       ports = [ 30736 ]; # random
-      passwordAuthentication = false;
-      challengeResponseAuthentication = false;
       settings = {
         AllowAgentForwarding = "no";
         AllowStreamLocalForwarding = "no";
