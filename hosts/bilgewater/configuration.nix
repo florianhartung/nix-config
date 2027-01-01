@@ -45,7 +45,7 @@
         PasswordAuthentication = false;
         PerSourcePenalties = "crash:3600s authfail:3600s max:86400s";
         PermitRootLogin = "without-password"; # TODO disable
-        X11Forwarding = "no";
+        X11Forwarding = false;
       };
     };
   };
