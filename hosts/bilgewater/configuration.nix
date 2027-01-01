@@ -25,7 +25,7 @@
           tmux.enable = false;
           systemd-socket.enable = true;
         };
-        jvmOpts = "-Xms1G -Xmx16G -Djava.net.preferIPv6Addresses=system";
+        jvmOpts = "-Xms1G -Xmx16G -Djava.net.preferIPv4Addresses=yes";
         package = pkgs.neoforgeServers.neoforge-1_21_1;
         serverProperties = {
           server-port = 25565;
