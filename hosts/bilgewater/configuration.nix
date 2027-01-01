@@ -34,10 +34,6 @@
       sftpFlags = [ ]; # TODO
       ports = [ 30736 ]; # random
       settings = {
-        AllowAgentForwarding = "no";
-        AllowStreamLocalForwarding = "no";
-        AllowTcpForwarding = "yes";
-        AuthenticationMethods = "publickey";
         KbdInteractiveAuthentication = false;
         MaxAuthTries = 3;
         PasswordAuthentication = false;
@@ -45,6 +41,12 @@
         PermitRootLogin = "without-password"; # TODO disable
         X11Forwarding = false;
       };
+      extraConfig = ''
+        AllowAgentForwarding no
+        AllowStreamLocalForwarding no
+        AllowTcpForwarding yes
+        AuthenticationMethods publickey
+      '';
     };
   };
 
