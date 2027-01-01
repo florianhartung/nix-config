@@ -44,6 +44,7 @@
       "/var/lib/minecraft"
       "/var/lib/nixos"
       "/var/log"
+      "/root"
     ];
   };
 
