@@ -27,7 +27,10 @@
         };
         jvmOpts = "-Xms1G -Xmx16G -Djava.net.preferIPv6Addresses=system";
         package = pkgs.neoforgeServers.neoforge-1_21_1;
-        serverProperties.server-port = 25565;
+        serverProperties = {
+          server-port = 25565;
+          server-ip = "::";
+        };
       };
     };
   };
