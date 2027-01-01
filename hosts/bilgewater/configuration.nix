@@ -1,4 +1,4 @@
-{ pkgs, inputs, ... }: {
+{ lib, pkgs, inputs, ... }: {
   networking.hostName = "bilgewater";
 
   services = {
@@ -33,12 +33,19 @@
       allowSFTP = true;
       sftpFlags = [ ]; # TODO
       ports = [ 30736 ]; # random
+      passwordAuthentication = false;
+      challengeResponseAuthentication = false;
       settings = {
+        AllowAgentForwarding = "no";
+        AllowStreamLocalForwarding = "no";
+        AllowTcpForwarding = "yes";
+        AuthenticationMethods = "publickey";
         KbdInteractiveAuthentication = false;
         MaxAuthTries = 3;
         PasswordAuthentication = false;
         PerSourcePenalties = "crash:3600s authfail:3600s max:86400s";
         PermitRootLogin = "without-password"; # TODO disable
+        X11Forwarding = "no";
       };
     };
   };
@@ -116,10 +123,12 @@
     protectKernelImage = true;
     forcePageTableIsolation = true;
     # lockKernelModules = false; # TODO requires all kernelModules to be listed explicitly
+    sudo.enable = false;
   };
   nix.settings.allowed-users = [ "root" ];
   environment.memoryAllocator.provider = "scudo";
   environment.variables.SCUDO_OPTIONS = "zero_contents=true";
+  environment.defaultPackages = lib.mkForce [];
 
   boot.kernelParams = [
     # Don't merge slabs
