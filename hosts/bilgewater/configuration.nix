@@ -2,6 +2,7 @@
   networking.hostName = "bilgewater";
 
   services = {
+    getty.autologinUser = "root";
     minecraft-servers = {
       enable = true;
       eula = true;
